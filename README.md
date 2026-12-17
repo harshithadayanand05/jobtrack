@@ -58,6 +58,20 @@ Real secrets must never be committed. Only `.env.example` files belong in Git.
 - Preferences in Settings are stored in the browser, not on the server.
 - Deployment is not included in this version. Backend tests are in `backend/tests` (see `backend/TESTING.md`); the frontend has no automated tests.
 
+## Screenshots
+
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Applications
+![Applications list](docs/screenshots/applications.png)
+
+### Add application
+![Add application form](docs/screenshots/add-application.png)
+
+### Calendar
+![Calendar with deadlines](docs/screenshots/calendar.png)
+
 ## Documentation
 
 - `backend/README.md`: endpoint table and error format
