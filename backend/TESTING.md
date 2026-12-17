@@ -18,9 +18,10 @@ Tests use Jest and Supertest. Each test file starts its own in-memory MongoDB, s
 | Interview management (interviews.test.js) | 7 | 7 | 0 |
 | Dashboard statistics (dashboard.test.js) | 4 | 4 | 0 |
 | Security, request handling, DB failure (security.test.js) | 16 | 16 | 0 |
-| **Total** | **51** | **51** | **0** |
+| Rate limiting (rateLimit.test.js) | 1 | 1 | 0 |
+| **Total** | **52** | **52** | **0** |
 
-Executed with Jest 29 against MongoDB 8.3.18 in a Linux sandbox. Full run time: about 18 seconds. Your own machine may need a few extra seconds on the first run while the MongoDB binary downloads.
+Last full run: `Test Suites: 6 passed, 6 total` and `Tests: 52 passed, 52 total`, on Windows using `npm test` in the `backend` folder. Full run time was about 40 seconds on the first run, including the MongoDB binary download.
 
 ## Test cases
 
@@ -102,9 +103,18 @@ Result column: Pass means the test ran and its assertions held.
 | 50 | Health check | GET /api/health | 200, status ok | As expected | Pass |
 | 51 | Database connection failure | MONGO_URI unset | connectDB rejects with "MONGO_URI is not set" | As expected | Pass |
 
+### Rate limiting
+
+| # | Test case | Input | Expected result | Actual result | Result |
+| --- | --- | --- | --- | --- | --- |
+| 52 | Login rate limit | limit set to 3; 3 wrong-password logins, then a 4th | 401, 401, 401, then 429 with the rate-limit message | As expected | Pass |
+
+Manual check, in the browser on the login page with the backend running: the first 10 wrong-password attempts showed "Invalid email or password," and the 11th showed "Too many attempts. Please try again in 15 minutes."
+
 ## Not yet tested
 
 - **Live Atlas connection:** the tests use an in-memory database. Your real database connection was tested manually when you ran the app.
 - **Unreachable database server:** test 51 covers a missing connection string, not a server that can't be reached. Testing that would require a timeout setting in `config/db.js`.
-- **Frontend:** no automated browser or component tests. The frontend was checked by a production build and by manual use.
-- **Rate limiting and brute-force protection:** not implemented, so not tested.
+- **Frontend:** no automated browser or component tests. The frontend was checked by a production build and by manual use. The build and the Dashboard retry flow were not yet recorded as results in this document.
+- **Register rate limit:** the automated test covers login only. Register shares the same limiter, but no test checks it directly.
+- **Behind a proxy:** the rate limiter counts by IP. It has not been tested on a hosted deployment, where `app.set('trust proxy', 1)` is needed.
